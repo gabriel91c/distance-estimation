@@ -1,26 +1,26 @@
 # Distance Estimation
 
-Am construit un instrument care estimează distanța până la o țintă după lățimea ei în pixeli.
+Estimate the distance to a known target from its apparent width in a webcam feed.
 
 <p align="center">
-  <img src="assets/geometria-calibrarii.png" alt="Geometria calibrării" width="682">
+  <img src="assets/geometria-calibrarii.png" alt="Calibration geometry" width="682">
 </p>
 
 <p align="center">
-  <img src="assets/detectarea-indicatorului-stop.png" alt="Varianta cu indicator STOP" width="584">
+  <img src="assets/detectarea-indicatorului-stop.png" alt="Stop sign detection" width="584">
 </p>
 
-## Configurare și utilizare
+## Setup and usage
 
-Așază un marker ArUco 6×6 la 50 cm de cameră și apasă C. Păstrează aceeași țintă și același zoom. Pentru un indicator STOP, furnizează clasificatorul cu `--cascade stop_data.xml`. Apasă Q pentru ieșire.
+Place a 6×6 ArUco marker 50 cm from the camera and press C to calibrate. Keep the target and zoom unchanged. For a stop sign, supply a classifier with `--cascade stop_data.xml`. Press Q to quit.
 
-Într-un mediu virtual Python 3.12, din directorul proiectului, rulează
+From the project directory, run these commands in a Python 3.12 virtual environment.
 
 ```sh
 python -m pip install -r requirements.txt
 python main.py
 ```
 
-## Verificare
+## Test status
 
-Calibrare verificată numeric. O țintă cu jumătate din lățimea în pixeli dă distanța dublă.
+A numerical calibration check confirmed that halving the pixel width doubles the estimated distance.
